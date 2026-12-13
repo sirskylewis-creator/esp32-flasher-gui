@@ -2,6 +2,16 @@
 
 A Linux Tkinter GUI port of Espressif's Flash Download Tool, built on `esptool`, `espefuse`, `espsecure`, and `pyserial`.
 
+## Screenshots
+
+| Main Flash & Factory View | Multi-Download View |
+| :---: | :---: |
+| ![Main Flash View](Screenshot_20261213_231037.png) | ![Multi-Download View](Screenshot_20261213_231129.png) |
+
+| ChipInfo & eFuse View | Security & eFuse Lockouts |
+| :---: | :---: |
+| ![ChipInfo & eFuse View](Screenshot_20261213_231155.png) | ![Security & eFuse View](Screenshot_20261213_231210.png) |
+
 ## Features
 
 - **Flash & Factory**: `Develop` and `Factory` modes, optional `lock_setting_password`, `CRC32 Cal`, 8-row firmware path/offset mapping, SPI speed/mode/flash size config, `DoNotChgBin`, `CombineBin`, partial `READ FLASH` (`Start Addr` / `Length`), and 4KB-aligned `ERASE REGION`.
@@ -24,7 +34,13 @@ python3 -m venv .venv
 If you hit serial permission errors on `/dev/ttyUSB*`:
 
 ```bash
+# Debian/Ubuntu/Fedora:
 sudo usermod -aG dialout $USER
+
+# Arch Linux:
+sudo usermod -aG uucp $USER
+
+# Apply group change:
 exec su - $USER
 ```
 
